@@ -1,11 +1,13 @@
 <script lang="ts">
-  import Metadata from '$lib/components/Metadata.svelte';
-  import mcgill from '$static/images/mcgill.svg';
-  import mtl from '$static/images/mtl.svg';
+  import Metadata from '#lib/components/Metadata.svelte';
+  import mcgill from '#static/images/mcgill.svg';
+  import mtl from '#static/images/mtl.svg';
 
-  const images: Record<string, () => Promise<any>> = import.meta.glob('$static/images/gallery/*');
+  const images: Record<string, () => Promise<any>> = import.meta.glob('#static/images/gallery/*');
   const loadImage = async () => {
-    const coverSrc = (await images[Object.keys(images)[Math.floor(Math.random() * Object.keys(images).length)]]()).default;
+    const coverSrc = (
+      await images[Object.keys(images)[Math.floor(Math.random() * Object.keys(images).length)]]()
+    ).default;
     const image = new Image();
     image.src = coverSrc;
     await image.decode();
@@ -27,9 +29,9 @@
     </p>
 
     <p>
-      Currently, I am building scalable data systems at <a class="link" href="https://autodesk.com"
-        >Autodesk</a
-      >.
+      Currently, I am building scalable data systems at <a class="link" href="https://autodesk.com">
+        Autodesk
+      </a>.
     </p>
 
     <p>
@@ -47,8 +49,9 @@
       <a
         class="link"
         href="https://globalnews.ca/news/1143458/local-photo-contest-keeps-memory-of-calista-fleming-alive/"
-        >contest</a
-      > some years ago!
+      >
+        contest
+      </a> some years ago!
     </p>
 
     <div class="links font-bold text-sm">

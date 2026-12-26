@@ -1,7 +1,7 @@
 <script lang="ts">
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
-  import { ArrowRight, CheckCheck, Send } from 'lucide-svelte';
+  import { ArrowRight, CheckCheck, Send } from '@lucide/svelte';
   import exifr from 'exifr';
 
   let {
@@ -99,8 +99,10 @@
             target="_blank"
             rel="noopener noreferrer"
             class="photo-link"
-            href="https://www.google.com/maps/place/{location}">{location}</a
+            href="https://www.google.com/maps/place/{location}"
           >
+            {location}
+          </a>
         </dd>
 
         {#if metadata.coords}
@@ -110,9 +112,11 @@
               target="_blank"
               rel="noopener noreferrer"
               class="photo-link"
-              href="https://www.google.com/maps/place/{metadata.coords.latitude},{metadata.coords.longitude}/@{metadata.coords.latitude},{metadata.coords.longitude},13z"
-              >{metadata.coords.latitude.toFixed(2)}, {metadata.coords.longitude.toFixed(2)}</a
+              href="https://www.google.com/maps/place/{metadata.coords.latitude},{metadata.coords
+                .longitude}/@{metadata.coords.latitude},{metadata.coords.longitude},13z"
             >
+              {metadata.coords.latitude.toFixed(2)}, {metadata.coords.longitude.toFixed(2)}
+            </a>
           </dd>
         {/if}
 
@@ -123,14 +127,19 @@
 
         {#if metadata.dimensions}
           <dt>Dimensions</dt>
-          <dd class="whitespace-pre-wrap">{metadata.dimensions.height}px ⨉ {metadata.dimensions.width}px</dd>
+          <dd class="whitespace-pre-wrap">
+            {metadata.dimensions.height}px ⨉ {metadata.dimensions.width}px
+          </dd>
         {/if}
       </dl>
 
       <div class="absolute top-5 right-5">
-        <button onclick={() => (open = false)} class="p-1 rounded-md hover:bg-gray-800 cursor-pointer"
-          ><ArrowRight /></button
+        <button
+          onclick={() => (open = false)}
+          class="p-1 rounded-md hover:bg-gray-800 cursor-pointer"
         >
+          <ArrowRight />
+        </button>
       </div>
       <div class="absolute bottom-5 left-5">
         <button

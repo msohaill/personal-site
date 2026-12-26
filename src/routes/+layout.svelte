@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Footer from '$lib/components/Footer.svelte';
-  import { dev } from '$app/environment';
+  import Footer from '#lib/components/Footer.svelte';
+  import { dev } from '$app/env';
   import '@fontsource-variable/inter';
   import '@fontsource/cormorant-garamond/500-italic.css';
   import '@fontsource/karla/300.css';

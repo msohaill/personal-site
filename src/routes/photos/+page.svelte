@@ -1,21 +1,21 @@
 <script lang="ts">
-  import imageData from '$static/data/images.yaml';
-  import { shuffleArray } from '$lib/utils';
+  import imageData from '#static/data/images.yaml';
+  import { shuffleArray } from '#lib/utils.ts';
   import { Diamonds } from 'svelte-loading-spinners';
-  import Metadata from '$lib/components/Metadata.svelte';
-  import Modal from '$lib/components/Modal.svelte';
-  import PhotoInfo from '$lib/components/PhotoInfo.svelte';
-  import Select from '$lib/components/Select.svelte';
-  import { ArrowDownWideNarrow, Lightbulb, Map } from 'lucide-svelte';
+  import Metadata from '#lib/components/Metadata.svelte';
+  import Modal from '#lib/components/Modal.svelte';
+  import PhotoInfo from '#lib/components/PhotoInfo.svelte';
+  import Select from '#lib/components/Select.svelte';
+  import { ArrowDownWideNarrow, Lightbulb, Map } from '@lucide/svelte';
   import { onMount, untrack } from 'svelte';
-  import ImageZoom from '$lib/components/ImageZoom.svelte';
+  import ImageZoom from '#lib/components/ImageZoom.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { Document } from 'flexsearch';
   import type Macy from 'macy';
 
   const imageImports: Record<string, { default: string }> = import.meta.glob(
-    '$static/images/gallery/*',
+    '#static/images/gallery/*',
     {
       eager: true,
     },
@@ -30,18 +30,25 @@
     date,
   }));
 
-  const searchIndex = new Document<{ id: number, filename: string; caption: string; location: string }>({
+  const searchIndex = new Document<{
+    id: number;
+    filename: string;
+    caption: string;
+    location: string;
+  }>({
     id: 'id',
-    index: ["filename", "caption", "location"],
-    tokenize: "full",
+    index: ['filename', 'caption', 'location'],
+    tokenize: 'full',
     cache: true,
   });
-  images.forEach(image => searchIndex.add({
-    id: image.id,
-    filename: image.filename,
-    caption: image.caption,
-    location: image.location,
-  }));
+  images.forEach(image =>
+    searchIndex.add({
+      id: image.id,
+      filename: image.filename,
+      caption: image.caption,
+      location: image.location,
+    }),
+  );
 
   const pageState = $state({
     macy: undefined as Macy | undefined,
@@ -49,9 +56,10 @@
     currentKey: 0,
     openModal: false,
     openInfo: false,
-    fromShare: (page.url.searchParams.has('id') &&
+    fromShare:
+      page.url.searchParams.has('id') &&
       Number(page.url.searchParams.get('id')) > 0 &&
-      Number(page.url.searchParams.get('id')) <= images.length),
+      Number(page.url.searchParams.get('id')) <= images.length,
     shareOpened: false,
     imagesLoading: true,
     filters: {
@@ -62,7 +70,7 @@
         months: [] as string[],
       },
       search: '',
-    }
+    },
   });
 
   const imageFeeder = $derived.by(() => {
@@ -75,18 +83,26 @@
 
     // Date filters
     if (pageState.filters.date.years.length > 0) {
-      filtered = filtered.filter(img => pageState.filters.date.years.includes(img.date.getUTCFullYear().toString()));
+      filtered = filtered.filter(img =>
+        pageState.filters.date.years.includes(img.date.getUTCFullYear().toString()),
+      );
     }
     if (pageState.filters.date.months.length > 0) {
-      filtered = filtered.filter(img => pageState.filters.date.months.includes((img.date.getUTCMonth() + 1).toString()));
+      filtered = filtered.filter(img =>
+        pageState.filters.date.months.includes((img.date.getUTCMonth() + 1).toString()),
+      );
     }
 
     // Search filter
     if (pageState.filters.search.trim().length > 0) {
-      const searchResults = new Set(searchIndex.search(pageState.filters.search.trim(), {
-        limit: images.length,
-        merge: true
-      }).map(res => res.id as number));
+      const searchResults = new Set(
+        searchIndex
+          .search(pageState.filters.search.trim(), {
+            limit: images.length,
+            merge: true,
+          })
+          .map(res => res.id as number),
+      );
 
       filtered = filtered.filter(img => searchResults.has(img.id));
     }
@@ -104,16 +120,29 @@
   });
 
   const sorts = [
-    { label: '↑ Date', value: 'date-asc' }, { label: '↓ Date', value: 'date-desc' },
-    { label: 'Default', value: 'default' }
+    { label: '↑ Date', value: 'date-asc' },
+    { label: '↓ Date', value: 'date-desc' },
+    { label: 'Default', value: 'default' },
   ];
-  const locations = Array.from(new Set(images.map(img => img.location))).sort()
+  const locations = Array.from(new Set(images.map(img => img.location)))
+    .sort()
     .map(loc => ({ label: loc, value: loc }));
-  const years = Array.from(new Set(images.map(img => img.date.getUTCFullYear()))).sort((a, b) => a - b)
+  const years = Array.from(new Set(images.map(img => img.date.getUTCFullYear())))
+    .sort((a, b) => a - b)
     .map(year => ({ label: year.toString(), value: year.toString() }));
   const months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ].map((month, index) => ({ label: month, value: (index + 1).toString() }));
 
   let loader: HTMLElement;
@@ -143,16 +172,18 @@
   });
 
   const loadImages = async (items: typeof imageFeeder, macy?: Macy) => {
-    await Promise.all(items.map(item => {
-      return new Promise<void>((resolve) => {
-        const img = new Image();
-        img.src = item.src;
-        img.onload = () => {
-          macy?.recalculate(true);
-          resolve();
-        };
-      });
-    }));
+    await Promise.all(
+      items.map(item => {
+        return new Promise<void>(resolve => {
+          const img = new Image();
+          img.src = item.src;
+          img.onload = () => {
+            macy?.recalculate(true);
+            resolve();
+          };
+        });
+      }),
+    );
   };
 
   const getImages = async () => {
@@ -172,7 +203,8 @@
     if (!pageState.openModal || !['ArrowLeft', 'ArrowRight', 'KeyI'].includes(e.code)) return;
 
     if (e.code === 'ArrowLeft') pageState.currentKey = Math.max(pageState.currentKey - 1, 0);
-    else if (e.code === 'ArrowRight') pageState.currentKey = Math.min(pageState.currentKey + 1, images.length - 1);
+    else if (e.code === 'ArrowRight')
+      pageState.currentKey = Math.min(pageState.currentKey + 1, images.length - 1);
     else if (e.code === 'KeyI') pageState.openInfo = !pageState.openInfo;
   };
 
@@ -186,7 +218,7 @@
       },
       search: '',
     };
-  }
+  };
 
   onMount(async () => {
     // Dynamically import Macy to prevent SSR issues
@@ -200,7 +232,7 @@
       breakAt: {
         1024: 2,
         640: 1,
-      }
+      },
     });
     pageState.macy = macy;
 
@@ -246,8 +278,10 @@
   <ImageZoom {src} {alt} />
   <button
     class="fixed right-5 bottom-5 p-2 text-stone-200 hover:text-stone-300 cursor-pointer"
-    onclick={() => (pageState.openInfo = true)}><Lightbulb /></button
+    onclick={() => (pageState.openInfo = true)}
   >
+    <Lightbulb />
+  </button>
   <PhotoInfo bind:open={pageState.openInfo} {...images[pageState.currentKey]} />
 </Modal>
 
@@ -255,8 +289,8 @@
   <h1 class=" font-[orpheuspro] font-bold text-pastel-blue text-4xl">A Small Gallery 📸</h1>
 
   <p>
-    I got into photography when I was fifteen. Being able to capture moments in time, exactly as they are, is
-    an incredible privilege.
+    I got into photography when I was fifteen. Being able to capture moments in time, exactly as
+    they are, is an incredible privilege.
   </p>
 
   <p>What's truly special is being able to share those moments with others.</p>
@@ -269,17 +303,50 @@
   <p>
     <a
       class="font-bold text-sm text-pastel-red hover:text-pastel-red-light transition-colors"
-      href="/">&lcub; home &rcub;</a
+      href="/"
     >
+      &lcub; home &rcub;
+    </a>
   </p>
 </section>
 
-<form class="flex flex-row gap-2 justify-center items-center pt-10 flex-wrap mx-auto px-4" role="search">
-  <Select type="single" items={sorts} placeholder="Sort" SelectIcon={ArrowDownWideNarrow} bind:selected={pageState.filters.sort} />
-  <Select type="multiple" items={locations} placeholder="Location" SelectIcon={Map} bind:selected={pageState.filters.location} />
-  <Select type="multiple" items={years} placeholder="Year" bind:selected={pageState.filters.date.years} />
-  <Select type="multiple" items={months} placeholder="Month" bind:selected={pageState.filters.date.months} />
-  <input type="text" placeholder="Search" class="filter" bind:value={pageState.filters.search} autocomplete="off" />
+<form
+  class="flex flex-row gap-2 justify-center items-center pt-10 flex-wrap mx-auto px-4"
+  role="search"
+>
+  <Select
+    type="single"
+    items={sorts}
+    placeholder="Sort"
+    SelectIcon={ArrowDownWideNarrow}
+    bind:selected={pageState.filters.sort}
+  />
+  <Select
+    type="multiple"
+    items={locations}
+    placeholder="Location"
+    SelectIcon={Map}
+    bind:selected={pageState.filters.location}
+  />
+  <Select
+    type="multiple"
+    items={years}
+    placeholder="Year"
+    bind:selected={pageState.filters.date.years}
+  />
+  <Select
+    type="multiple"
+    items={months}
+    placeholder="Month"
+    bind:selected={pageState.filters.date.months}
+  />
+  <input
+    type="text"
+    placeholder="Search"
+    class="filter"
+    bind:value={pageState.filters.search}
+    autocomplete="off"
+  />
   <button class="reset" type="reset" onclick={resetFilters}>Reset</button>
 </form>
 
@@ -287,15 +354,8 @@
   <div class="gallery w-full h-full">
     {#each pageState.gallery as item (item.key)}
       <div class="item">
-        <button
-          class="w-full p-0 m-0 block relative"
-          onclick={() => openImage(item.key)}
-        >
-          <img
-            src={item.src}
-            alt={item.caption}
-            loading="eager"
-          />
+        <button class="w-full p-0 m-0 block relative" onclick={() => openImage(item.key)}>
+          <img src={item.src} alt={item.caption} loading="eager" />
         </button>
         <p class="image-desc">
           {item.caption}&nbsp; • &nbsp;{item.location}&nbsp; • &nbsp;{item.date.toLocaleDateString(
@@ -304,7 +364,7 @@
           )}
         </p>
       </div>
-      {/each}
+    {/each}
   </div>
   <div class="pt-12 {pageState.imagesLoading ? '' : 'opacity-0'}" bind:this={loader}>
     <Diamonds color="black" size={30} />

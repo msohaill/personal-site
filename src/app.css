@@ -1,14 +1,14 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* Font Families */
-  --font-serif: "Cormorant Garamond", serif;
-  --font-sans: "Inter Variable", sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter Variable', sans-serif;
 
   /* Font Sizes */
-  --text-xs: 0.70rem;
+  --text-xs: 0.7rem;
   --text-xs--line-height: initial;
   --text-sm: 0.825rem;
   --text-sm--line-height: initial;
@@ -16,7 +16,7 @@
   --text-base--line-height: initial;
   --text-lg: 1.075rem;
   --text-lg--line-height: initial;
-  --text-xl: 1.20rem;
+  --text-xl: 1.2rem;
   --text-xl--line-height: initial;
   --text-2xl: 1.45rem;
   --text-2xl--line-height: initial;

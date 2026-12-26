@@ -27,9 +27,12 @@
 
 <button
   onmousemove={e => zoomed && zoomInPosition(e)}
-  ontouchmove={e => { e.preventDefault(); zoomed && zoomInPositionTouch(e); }}
+  ontouchmove={e => {
+    e.preventDefault();
+    zoomed && zoomInPositionTouch(e);
+  }}
   onclick={toggleZoomImage}
-  onmouseleave={() => zoomed = false}
+  onmouseleave={() => (zoomed = false)}
   style="background-size: 200%; background-position: {position}; background-image: url('{src}')"
 >
   <img style="opacity: {zoomed ? 0 : 1}" {src} {alt} />

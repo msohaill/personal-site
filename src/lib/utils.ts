@@ -4,7 +4,7 @@ import {
   PUBLIC_CLIENT_SECRET as ClientSecret,
   PUBLIC_REFRESH_TOKEN as RefreshToken,
   PUBLIC_SONG_COUNT as SongCount,
-} from '$env/static/public';
+} from '$app/env/public';
 
 export const shuffleArray = <T>(arr: T[]) => {
   let i = arr.length - 1;

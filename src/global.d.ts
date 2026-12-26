@@ -1,5 +1,5 @@
 /// <reference types="@sveltejs/kit" />
-declare module '$static/data/images.yaml' {
+declare module '#static/data/images.yaml' {
   const t: {
     [key: string]: {
       caption: string;
@@ -10,7 +10,7 @@ declare module '$static/data/images.yaml' {
   export default t;
 }
 
-declare module "macy" {
+declare module 'macy' {
   export default class Macy {
     constructor(options: Options);
     on(event: string, callback: () => void): void;

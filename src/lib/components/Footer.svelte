@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { ExternalLink } from 'lucide-svelte';
-  import { getRandomSong } from '$lib/utils';
+  import { ExternalLink } from '@lucide/svelte';
+  import { getRandomSong } from '#lib/utils.ts';
   import { onMount } from 'svelte';
   import { slide } from 'svelte/transition';
 
@@ -28,9 +28,9 @@
 <footer class="layout mt-10 mb-5 flex flex-col">
   <p class="mx-auto mt-5 text-xs text-neutral-500">
     montréal • carpe diem • {new Date().getFullYear()} •
-    <button onclick={() => (showMusic = !showMusic)}
-      ><em class="music cursor-pointer keyword">music!</em></button
-    >
+    <button onclick={() => (showMusic = !showMusic)}>
+      <em class="music cursor-pointer keyword">music!</em>
+    </button>
   </p>
   {#if showMusic}
     <div

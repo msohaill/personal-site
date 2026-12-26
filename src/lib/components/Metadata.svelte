@@ -2,8 +2,8 @@
   let {
     title,
     description,
-    cover = '/assets/images/cover.jpeg'
-   }: { title: string; description: string; cover?: string } = $props();
+    cover = '/assets/images/cover.jpeg',
+  }: { title: string; description: string; cover?: string } = $props();
 </script>
 
 <svelte:head>

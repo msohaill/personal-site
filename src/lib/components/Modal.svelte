@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { X } from 'lucide-svelte';
+  import { X } from '@lucide/svelte';
   import { onMount, type Snippet } from 'svelte';
 
-  let { opened = $bindable(), children }: { opened: boolean, children: Snippet } = $props();
+  let { opened = $bindable(), children }: { opened: boolean; children: Snippet } = $props();
 
   let dialog: HTMLDialogElement;
 
@@ -16,16 +16,22 @@
   });
 
   onMount(() => {
-    dialog.addEventListener('cancel', (e) => {
+    dialog.addEventListener('cancel', e => {
       e.preventDefault();
       opened = false;
     });
   });
 </script>
 
-<dialog bind:this={dialog} onclick={e => e.target === e.currentTarget && (opened = false)} class="m-auto">
+<dialog
+  bind:this={dialog}
+  onclick={e => e.target === e.currentTarget && (opened = false)}
+  class="m-auto"
+>
   <div class="modal">
-    <button class="fixed right-5 top-5 text-white cursor-pointer" onclick={() => opened = false}><X /></button>
+    <button class="fixed right-5 top-5 text-white cursor-pointer" onclick={() => (opened = false)}>
+      <X />
+    </button>
     {@render children?.()}
   </div>
 </dialog>

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { Select } from 'bits-ui';
-  import { ChevronsUpDown, ChevronUp, ChevronDown, Check, type Icon } from 'lucide-svelte';
+  import { ChevronsUpDown, ChevronUp, ChevronDown, Check, type Icon } from '@lucide/svelte';
 
   type BaseProps = {
-    items: { label: string, value: string }[];
+    items: { label: string; value: string }[];
     type: 'multiple' | 'single';
     placeholder: string;
     SelectIcon?: typeof Icon;
@@ -31,7 +31,8 @@
 
   const getTriggerLabel = (value?: string[] | string) => {
     if (!value || (Array.isArray(value) && value.length === 0)) return placeholder;
-    if (Array.isArray(value)) return value.map(v => items.find(i => i.value === v)?.label ?? v).join(', ');
+    if (Array.isArray(value))
+      return value.map(v => items.find(i => i.value === v)?.label ?? v).join(', ');
     return items.find(i => i.value === value)?.label ?? value;
   };
 </script>

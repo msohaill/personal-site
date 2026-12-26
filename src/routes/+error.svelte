@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { Bug } from 'lucide-svelte';
+  import { Bug } from '@lucide/svelte';
 </script>
 
 <div class="layout flex flex-col justify-center items-center gap-10">
@@ -14,7 +14,8 @@
     <a
       href="/"
       class="font-bold text-sm text-pastel-red hover:text-pastel-red-light transition-colors"
-      >&lcub; home &rcub;
+    >
+      &lcub; home &rcub;
     </a>
   </p>
 </div>
